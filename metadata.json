@@ -1,0 +1,6 @@
+{
+  "name": "Islam01",
+  "description": "Bilingual Urdu & English Islamic companion app for Android & Web: Quran with translation and audio, Hadith collections, Prayer Times, Qibla compass, Hijri calendar, and daily Duas.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

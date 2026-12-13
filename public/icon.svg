@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f6b62"/>
+      <stop offset="100%" stop-color="#07243a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe6a2"/>
+      <stop offset="55%" stop-color="#e5b85c"/>
+      <stop offset="100%" stop-color="#b88224"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#gold)" stroke-width="5" stroke-opacity="0.85"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="url(#gold)" stroke-width="3" stroke-opacity="0.55"/>
+
+  <!-- Central Crescent & Spire -->
+  <path d="M256 96 L256 124" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M242 90 A18 18 0 1 0 270 90 A13.5 13.5 0 1 1 242 90 Z" fill="url(#gold)"/>
+
+  <!-- Grand Central Dome -->
+  <path d="M256 124 C216 152 178 184 178 222 C178 236 184 246 190 250 H322 C328 246 334 236 334 222 C334 184 296 152 256 124 Z" fill="url(#gold)"/>
+  <rect x="172" y="254" width="168" height="11" rx="4" fill="url(#gold)"/>
+
+  <!-- Side Domes & Sanctuary Walls -->
+  <path d="M132 372 V328 C132 308 148 296 168 296 V372 Z" fill="url(#gold)"/>
+  <path d="M380 372 V328 C380 308 364 296 344 296 V372 Z" fill="url(#gold)"/>
+  <path d="M174 270 H338 V396 H292 V340 C292 316 256 298 256 298 C256 298 220 316 220 340 V396 H174 Z" fill="url(#gold)"/>
+  <path d="M256 310 C240 320 232 332 232 346 V396 H280 V346 C280 332 272 320 256 310 Z" fill="#07243a"/>
+
+  <!-- Left Minaret -->
+  <path d="M112 142 L100 184 H124 Z" fill="url(#gold)"/>
+  <rect x="96" y="186" width="32" height="8" rx="3" fill="url(#gold)"/>
+  <rect x="103" y="194" width="18" height="66" fill="url(#gold)"/>
+  <path d="M94 260 H130 L124 272 H100 Z" fill="url(#gold)"/>
+  <rect x="101" y="272" width="22" height="96" fill="url(#gold)"/>
+
+  <!-- Right Minaret -->
+  <path d="M400 142 L388 184 H412 Z" fill="url(#gold)"/>
+  <rect x="384" y="186" width="32" height="8" rx="3" fill="url(#gold)"/>
+  <rect x="391" y="194" width="18" height="66" fill="url(#gold)"/>
+  <path d="M382 260 H418 L412 272 H388 Z" fill="url(#gold)"/>
+  <rect x="389" y="272" width="22" height="96" fill="url(#gold)"/>
+</svg>

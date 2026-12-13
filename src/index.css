@@ -1,0 +1,431 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f2f3f7;
+  --card: #ffffff;
+  --card-elevated: #ffffff;
+  --tx: #111827;
+  --mut: #636b78;
+  --pri: #0b5d57;
+  --acc: #b7822a;
+  --bd: #e2e5ec;
+  --on: #ffffff;
+  --g1: #0b6a62;
+  --g2: #0a2f4a;
+  --fa: "Scheherazade New", "Noto Naskh Arabic", serif;
+  --fu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  --fs: 30px;
+}
+
+.dark {
+  --bg: #090d14;
+  --card: #141c26;
+  --card-elevated: #192431;
+  --tx: #f1f5f9;
+  --mut: #8f9cad;
+  --pri: #4fc3b0;
+  --acc: #e2b25a;
+  --bd: #24303f;
+  --on: #07120f;
+}
+
+:root[data-skin="sapphire"] {
+  --pri: #1d4ea0;
+  --acc: #b88a2e;
+  --bg: #eef2f9;
+  --bd: #d6deec;
+  --g1: #1f56b3;
+  --g2: #0b1f4a;
+}
+:root[data-skin="sapphire"].dark {
+  --pri: #7fa8ff;
+  --acc: #e6c06a;
+  --bg: #0a1222;
+  --card: #121c33;
+  --card-elevated: #172340;
+  --bd: #243252;
+  --tx: #e8eefc;
+  --mut: #93a4c8;
+  --on: #07101f;
+}
+
+:root[data-skin="midnight"] {
+  --pri: #9a6f12;
+  --acc: #c9a24a;
+  --bg: #f6f2e8;
+  --card: #fffdf7;
+  --card-elevated: #fffdf7;
+  --tx: #1d1a12;
+  --bd: #e6dcc3;
+  --g1: #3a2e10;
+  --g2: #0e0c07;
+}
+:root[data-skin="midnight"].dark {
+  --pri: #e6c36a;
+  --acc: #f3d58a;
+  --bg: #0c0b08;
+  --card: #16140e;
+  --card-elevated: #1e1b13;
+  --bd: #2c2819;
+  --tx: #f3ecd8;
+  --mut: #a8a086;
+  --on: #14110a;
+  --g1: #3a2e10;
+  --g2: #0a0904;
+}
+
+:root[data-skin="amethyst"] {
+  --pri: #6b2f9a;
+  --acc: #c08a3e;
+  --bg: #f4f0f9;
+  --bd: #e0d6ee;
+  --g1: #7a3aad;
+  --g2: #2a1049;
+}
+:root[data-skin="amethyst"].dark {
+  --pri: #c79bff;
+  --acc: #eac27a;
+  --bg: #100a1c;
+  --card: #1a1230;
+  --card-elevated: #21173b;
+  --bd: #2f2350;
+  --tx: #efe8fb;
+  --mut: #a899c9;
+  --on: #14091f;
+}
+
+/* ==========================================================================
+   SPATIAL DESIGN SYSTEM (Single unified high-performance UI)
+   ========================================================================== */
+:root {
+  --spatial-shadow: none;
+  --spatial-shadow-hover: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  --spatial-inset: none;
+}
+
+.dark {
+  --spatial-shadow: none;
+  --spatial-shadow-hover: 0 6px 16px -4px rgba(0, 0, 0, 0.48);
+  --spatial-inset: none;
+}
+
+/* ==========================================================================
+   RAMADAN FESTIVE MODE (overrides theme palettes with warm lantern gold & royal night/emerald)
+   ========================================================================== */
+:root[data-ramadan="1"] {
+  --bg: #f7f2e4;
+  --card: #fffdf5;
+  --card-elevated: #fffef9;
+  --tx: #17231e;
+  --mut: #5c6a61;
+  --pri: #0b6454;
+  --acc: #c48418;
+  --bd: #e3d3ae;
+  --on: #ffffff;
+  --g1: #0b5e4f;
+  --g2: #14224a;
+}
+
+:root[data-ramadan="1"].dark {
+  --bg: #080d1e;
+  --card: #101834;
+  --card-elevated: #152145;
+  --tx: #f5eedb;
+  --mut: #a7b4d4;
+  --pri: #ebc05a;
+  --acc: #f8da84;
+  --bd: #253463;
+  --on: #141005;
+  --g1: #182b5c;
+  --g2: #070e22;
+}
+
+html[data-ramadan="1"] .hero-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M24 14a10 10 0 1 0 10 14 8 8 0 1 1-10-14z' fill='%23f8da84' fill-opacity='.16'/%3E%3Cpath d='M52 22l1.6 3.5 3.8.5-2.8 2.6.7 3.8-3.3-1.8-3.3 1.8.7-3.8-2.8-2.6 3.8-.5z' fill='%23f8da84' fill-opacity='.14'/%3E%3Cpath d='M50 50l4 8 8-4-4 8 8 4-8 4 4 8-8-4-4 8-4-8-8 4 4-8-8-4 8-4-4-8 8 4z' fill='none' stroke='%23f8da84' stroke-opacity='.08'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   SETTINGS SKIN PREVIEW CARD TOKENS (matches each skin in Light & Dark mode)
+   ========================================================================== */
+[data-skin-preview="emerald"] {
+  --pv-bg: #edf1f4;
+  --pv-card: #ffffff;
+  --pv-tx: #14212b;
+  --pv-mut: #5b6b78;
+  --pv-pri: #0b5d57;
+  --pv-acc: #b7822a;
+  --pv-bd: #d8e0e6;
+  --pv-on: #ffffff;
+  --pv-g1: #0b6a62;
+  --pv-g2: #0a2f4a;
+}
+[data-skin-preview="emerald"][data-preview-theme="dark"] {
+  --pv-bg: #0b141d;
+  --pv-card: #121e2a;
+  --pv-tx: #e6edf2;
+  --pv-mut: #8ea1b0;
+  --pv-pri: #4fc3b0;
+  --pv-acc: #e2b25a;
+  --pv-bd: #223341;
+  --pv-on: #07120f;
+  --pv-g1: #0b6a62;
+  --pv-g2: #0a2f4a;
+}
+
+[data-skin-preview="sapphire"] {
+  --pv-bg: #eef2f9;
+  --pv-card: #ffffff;
+  --pv-tx: #14212b;
+  --pv-mut: #5b6b78;
+  --pv-pri: #1d4ea0;
+  --pv-acc: #b88a2e;
+  --pv-bd: #d6deec;
+  --pv-on: #ffffff;
+  --pv-g1: #1f56b3;
+  --pv-g2: #0b1f4a;
+}
+[data-skin-preview="sapphire"][data-preview-theme="dark"] {
+  --pv-bg: #0a1222;
+  --pv-card: #121c33;
+  --pv-tx: #e8eefc;
+  --pv-mut: #93a4c8;
+  --pv-pri: #7fa8ff;
+  --pv-acc: #e6c06a;
+  --pv-bd: #243252;
+  --pv-on: #07101f;
+  --pv-g1: #1f56b3;
+  --pv-g2: #0b1f4a;
+}
+
+[data-skin-preview="midnight"] {
+  --pv-bg: #f6f2e8;
+  --pv-card: #fffdf7;
+  --pv-tx: #1d1a12;
+  --pv-mut: #5b6b78;
+  --pv-pri: #9a6f12;
+  --pv-acc: #c9a24a;
+  --pv-bd: #e6dcc3;
+  --pv-on: #ffffff;
+  --pv-g1: #3a2e10;
+  --pv-g2: #0e0c07;
+}
+[data-skin-preview="midnight"][data-preview-theme="dark"] {
+  --pv-bg: #0c0b08;
+  --pv-card: #16140e;
+  --pv-tx: #f3ecd8;
+  --pv-mut: #a8a086;
+  --pv-pri: #e6c36a;
+  --pv-acc: #f3d58a;
+  --pv-bd: #2c2819;
+  --pv-on: #14110a;
+  --pv-g1: #3a2e10;
+  --pv-g2: #0a0904;
+}
+
+[data-skin-preview="amethyst"] {
+  --pv-bg: #f4f0f9;
+  --pv-card: #ffffff;
+  --pv-tx: #14212b;
+  --pv-mut: #5b6b78;
+  --pv-pri: #6b2f9a;
+  --pv-acc: #c08a3e;
+  --pv-bd: #e0d6ee;
+  --pv-on: #ffffff;
+  --pv-g1: #7a3aad;
+  --pv-g2: #2a1049;
+}
+[data-skin-preview="amethyst"][data-preview-theme="dark"] {
+  --pv-bg: #100a1c;
+  --pv-card: #1a1230;
+  --pv-tx: #efe8fb;
+  --pv-mut: #a899c9;
+  --pv-pri: #c79bff;
+  --pv-acc: #eac27a;
+  --pv-bd: #2f2350;
+  --pv-on: #14091f;
+  --pv-g1: #7a3aad;
+  --pv-g2: #2a1049;
+}
+
+.skin-swatch-emerald {
+  background: linear-gradient(135deg, #0b6a62, #0a2f4a);
+}
+.skin-swatch-sapphire {
+  background: linear-gradient(135deg, #1f56b3, #0b1f4a);
+}
+.skin-swatch-midnight {
+  background: linear-gradient(135deg, #3a2e10, #0a0904);
+}
+.skin-swatch-amethyst {
+  background: linear-gradient(135deg, #7a3aad, #2a1049);
+}
+
+.font-preview-scheherazade {
+  font-family: "Scheherazade New", serif;
+}
+.font-preview-indopak {
+  font-family: "IndoPak", "Scheherazade New", serif;
+}
+.font-preview-amiri-quran {
+  font-family: "Amiri Quran", "Amiri", serif;
+}
+.font-preview-amiri {
+  font-family: "Amiri", serif;
+}
+.font-preview-naskh {
+  font-family: "Noto Naskh Arabic", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--tx);
+    font-family: "Plus Jakarta Sans", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html[lang="ur"] body {
+    font-family: "Noto Naskh Arabic", "Noto Nastaliq Urdu", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+/* Android Material-3 Surface Card Elevation */
+[class*="bg-[var(--card)]"] {
+  box-shadow: var(--spatial-shadow);
+}
+
+.hero-pattern {
+  box-shadow: 0 4px 14px -6px rgba(10, 47, 74, 0.22);
+}
+
+.font-display {
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
+}
+
+.font-arabic {
+  font-family: var(--fa, "Scheherazade New"), "Noto Naskh Arabic", serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 2.35;
+  font-size: var(--fs, 28px);
+}
+
+.font-urdu {
+  font-family: var(--fu, "Noto Nastaliq Urdu"), "Noto Naskh Arabic", serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 2.2;
+  font-size: calc(var(--fs, 28px) * 0.66);
+}
+
+.font-urdu-ltr {
+  direction: ltr;
+  text-align: left;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.7;
+  font-size: calc(var(--fs, 28px) * 0.58);
+}
+
+.hero-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 6l6 12 12-6-6 12 12 6-12 6 6 12-12-6-6 12-6-12-12 6 6-12-12-6 12-6-6-12 12 6z' fill='none' stroke='%23fff' stroke-opacity='.09'/%3E%3C/svg%3E");
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   CLEAN ANDROID / ROUNDED PILL BAR SYSTEM (No iOS frosted glass)
+   ========================================================================== */
+.app-sidebar {
+  background: var(--card-elevated);
+}
+
+.app-surface-card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+}
+
+/* Rounded Pill Bar Track & Active Thumb (matches rounded capsule selector bar) */
+.pill-bar-track {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px -3px rgba(15, 23, 42, 0.08);
+}
+
+.dark .pill-bar-track {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  box-shadow: 0 2px 10px -3px rgba(0, 0, 0, 0.45);
+}
+
+.pill-bar-thumb {
+  background: var(--pri);
+  color: var(--on);
+  border-radius: 9999px;
+}
+
+.pill-circle-btn {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px -3px rgba(15, 23, 42, 0.08);
+}
+
+.dark .pill-circle-btn {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  box-shadow: 0 2px 10px -3px rgba(0, 0, 0, 0.45);
+}
+
+/* Android Edge-to-Edge Bottom Navigation Bar */
+.android-bottom-nav {
+  background: var(--card-elevated);
+  border-top: 1px solid var(--bd);
+  box-shadow: 0 -4px 16px -6px rgba(15, 23, 42, 0.08);
+}
+
+.dark .android-bottom-nav {
+  background: var(--card-elevated);
+  border-top: 1px solid var(--bd);
+  box-shadow: 0 -6px 20px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* Android Top App Bar */
+.android-top-bar {
+  background: var(--card-elevated);
+  border-bottom: 1px solid var(--bd);
+}
+
+.dark .android-top-bar {
+  background: var(--card-elevated);
+  border-bottom: 1px solid var(--bd);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

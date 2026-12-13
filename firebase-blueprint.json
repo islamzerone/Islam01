@@ -1,0 +1,441 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user's saved Islam01 preferences, mode, favourites, and Noorani Qaida progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "preferredLang": {
+          "type": "string",
+          "description": "Preferred interface language",
+          "enum": ["ur", "en"],
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "appMode": {
+          "type": "string",
+          "description": "Active app experience mode",
+          "enum": ["standard", "kids"],
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "favourites": {
+          "type": "array",
+          "description": "List of favourite Surah indices (0-113)"
+        },
+        "favoriteDuaIds": {
+          "type": "array",
+          "description": "List of saved Dua IDs"
+        },
+        "learnedDuaIds": {
+          "type": "array",
+          "description": "List of learned/memorized Daily Dua IDs"
+        },
+        "qaidaCompletedLessons": {
+          "type": "array",
+          "description": "List of completed Noorani Qaida lesson IDs"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "preferredLang",
+        "appMode",
+        "favourites",
+        "favoriteDuaIds",
+        "qaidaCompletedLessons",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Bookmarked Quran verse or Hadith saved by a user for quick revisiting and cross-device sync.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Deterministic bookmark document ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the bookmark owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of bookmarked content",
+          "enum": ["quran", "hadith"],
+          "minLength": 5,
+          "maxLength": 6
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title or Surah/Book heading",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "arabic": {
+          "type": "string",
+          "description": "Arabic text of the Quran verse or Hadith",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "translation": {
+          "type": "string",
+          "description": "Urdu or English translation text",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "reference": {
+          "type": "string",
+          "description": "Citation or verse reference",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "surahNumber": {
+          "type": "integer",
+          "description": "Surah number (1-114) for Quran bookmarks, 0 for Hadith"
+        },
+        "ayahNumber": {
+          "type": "integer",
+          "description": "Ayah number (>=1) for Quran bookmarks, 0 for Hadith"
+        },
+        "bookId": {
+          "type": "string",
+          "description": "Hadith book identifier for Hadith bookmarks",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "hadithNumber": {
+          "type": "string",
+          "description": "Hadith number string for Hadith bookmarks",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "type",
+        "title",
+        "arabic",
+        "translation",
+        "reference",
+        "surahNumber",
+        "ayahNumber",
+        "bookId",
+        "hadithNumber",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Owner-controlled global app configuration synced live to all installed Islam01 clients.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Configuration document ID (must be global)",
+          "enum": ["global"],
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of verified owner admin",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of publish",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "skin": {
+          "type": "string",
+          "description": "Default or forced theme skin",
+          "enum": ["", "emerald", "sapphire", "midnight", "amethyst"],
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "announce": {
+          "type": "object",
+          "description": "Global announcement banner state and text"
+        },
+        "controls": {
+          "type": "object",
+          "description": "Global feature toggles (Prayer Times, Qibla, Quran, Hadith, Ibadaat, Duas, Tools, Kids, Ramadan Banner), maintenance mode, skin enforcement, and default language/hijri offset"
+        },
+        "prayerOff": {
+          "type": "object",
+          "description": "Global prayer minute offsets map"
+        },
+        "profile": {
+          "type": "object",
+          "description": "Developer / organization public profile metadata"
+        },
+        "daily": {
+          "type": "array",
+          "description": "Custom daily Hadith rotation items (max 60)"
+        },
+        "pages": {
+          "type": "array",
+          "description": "Custom Home pages & blocks (max 20)"
+        },
+        "books": {
+          "type": "array",
+          "description": "Custom Hadith books & entries (max 20)"
+        },
+        "duas": {
+          "type": "array",
+          "description": "Custom Duas entries (max 120)"
+        },
+        "duaCats": {
+          "type": "array",
+          "description": "Custom Dua categories (max 24)"
+        },
+        "tiles": {
+          "type": "array",
+          "description": "Custom tile visibility overrides (max 24)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "updatedByUid",
+        "updated",
+        "skin",
+        "announce",
+        "controls",
+        "prayerOff",
+        "profile",
+        "daily",
+        "pages",
+        "books",
+        "duas",
+        "duaCats",
+        "tiles",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Append-only owner accountability audit log tracking every live configuration change pushed to /appConfig/global.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique audit log entry ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "configId": {
+          "type": "string",
+          "description": "Parent configuration document ID",
+          "enum": ["global"],
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the verified owner admin who performed the change",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorEmail": {
+          "type": "string",
+          "description": "Verified owner email address recorded for accountability",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "action": {
+          "type": "string",
+          "description": "Type of administrative mutation",
+          "enum": ["publish_config", "update_security_gate", "import_json", "reset_config"],
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "changedSections": {
+          "type": "array",
+          "description": "List of configuration section keys modified in this change (max 16)"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Human-readable accountability summary of before/after values",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server timestamp of the change"
+        }
+      },
+      "required": [
+        "id",
+        "configId",
+        "actorUid",
+        "actorEmail",
+        "action",
+        "changedSections",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "AdminSecurityGate": {
+      "title": "AdminSecurityGate",
+      "description": "Owner-isolated salted SHA-256 password gate configuration stored in Firestore for protecting the Admin Control Center tab.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Gate document identifier (must be adminGate)",
+          "enum": ["adminGate"],
+          "minLength": 9,
+          "maxLength": 9,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of verified owner admin",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the Admin Gate password lock is active"
+        },
+        "salt": {
+          "type": "string",
+          "description": "Random hex salt used for SHA-256 verification",
+          "minLength": 16,
+          "maxLength": 64,
+          "pattern": "^[a-fA-F0-9]+$"
+        },
+        "passwordHash": {
+          "type": "string",
+          "description": "SHA-256 hex digest of salt + password (never plaintext)",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "hint": {
+          "type": "string",
+          "description": "Optional non-secret password hint for the owner",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "enabled",
+        "salt",
+        "passwordHash",
+        "hint",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-isolated user profile storing preferences, saved Surahs/Duas, and Kids Noorani Qaida lesson completion."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": {
+        "$ref": "#/entities/Bookmark"
+      },
+      "description": "Owner-isolated subcollection of bookmarked Quran verses and Hadiths."
+    },
+    "/appConfig/{configId}": {
+      "schema": {
+        "$ref": "#/entities/AppConfig"
+      },
+      "description": "Publicly readable single global configuration doc (/appConfig/global) writable exclusively by the verified owner admin."
+    },
+    "/appConfig/{configId}/auditLogs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/AdminAuditLog"
+      },
+      "description": "Owner-admin-only append-only audit trail recording every change published to /appConfig/global."
+    },
+    "/adminSecurity/{gateId}": {
+      "schema": {
+        "$ref": "#/entities/AdminSecurityGate"
+      },
+      "description": "Owner-admin-only salted password gate document (/adminSecurity/adminGate) never readable or writable by non-owners."
+    }
+  }
+}

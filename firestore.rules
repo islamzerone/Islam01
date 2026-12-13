@@ -1,0 +1,528 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all unspecified reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isOwnerAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'aa8208215@gmail.com';
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'preferredLang',
+        'appMode',
+        'favourites',
+        'favoriteDuaIds',
+        'qaidaCompletedLessons',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'preferredLang',
+        'appMode',
+        'favourites',
+        'favoriteDuaIds',
+        'learnedDuaIds',
+        'qaidaCompletedLessons',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.uid is string
+      && data.uid.size() >= 1
+      && data.uid.size() <= 128
+      && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+      && data.uid == request.auth.uid
+      && data.displayName is string
+      && data.displayName.size() >= 1
+      && data.displayName.size() <= 80
+      && data.preferredLang is string
+      && data.preferredLang.size() == 2
+      && (data.preferredLang == 'ur' || data.preferredLang == 'en')
+      && data.appMode is string
+      && data.appMode.size() >= 4
+      && data.appMode.size() <= 10
+      && (data.appMode == 'standard' || data.appMode == 'kids')
+      && data.favourites is list
+      && data.favourites.size() <= 114
+      && (data.favourites.size() == 0 || data.favourites[0] is int)
+      && data.favoriteDuaIds is list
+      && data.favoriteDuaIds.size() <= 60
+      && (data.favoriteDuaIds.size() == 0 || (data.favoriteDuaIds[0] is string && data.favoriteDuaIds[0].size() <= 64))
+      && (!('learnedDuaIds' in data) || (
+        data.learnedDuaIds is list
+        && data.learnedDuaIds.size() <= 60
+        && (data.learnedDuaIds.size() == 0 || (data.learnedDuaIds[0] is string && data.learnedDuaIds[0].size() <= 64))
+      ))
+      && data.qaidaCompletedLessons is list
+      && data.qaidaCompletedLessons.size() <= 30
+      && (data.qaidaCompletedLessons.size() == 0 || (data.qaidaCompletedLessons[0] is string && data.qaidaCompletedLessons[0].size() <= 64))
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidBookmark(data, userId, bookmarkId) {
+      return data.keys().hasAll([
+        'id',
+        'uid',
+        'type',
+        'title',
+        'arabic',
+        'translation',
+        'reference',
+        'surahNumber',
+        'ayahNumber',
+        'bookId',
+        'hadithNumber',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'uid',
+        'type',
+        'title',
+        'arabic',
+        'translation',
+        'reference',
+        'surahNumber',
+        'ayahNumber',
+        'bookId',
+        'hadithNumber',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.id is string
+      && isValidId(data.id)
+      && data.id == bookmarkId
+      && data.uid is string
+      && isValidId(data.uid)
+      && data.uid == request.auth.uid
+      && data.uid == userId
+      && data.type is string
+      && (data.type == 'quran' || data.type == 'hadith')
+      && data.title is string
+      && data.title.size() >= 1
+      && data.title.size() <= 160
+      && data.arabic is string
+      && data.arabic.size() >= 1
+      && data.arabic.size() <= 4000
+      && data.translation is string
+      && data.translation.size() <= 4000
+      && data.reference is string
+      && data.reference.size() >= 1
+      && data.reference.size() <= 240
+      && data.surahNumber is int
+      && data.surahNumber >= 0
+      && data.surahNumber <= 114
+      && data.ayahNumber is int
+      && data.ayahNumber >= 0
+      && data.ayahNumber <= 300
+      && data.bookId is string
+      && data.bookId.size() <= 80
+      && data.hadithNumber is string
+      && data.hadithNumber.size() <= 32
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidPrayerOffsetValue(val) {
+      return val is int && val >= -120 && val <= 120;
+    }
+
+    function isValidAppConfig(data, configId) {
+      return data.keys().hasAll([
+        'id',
+        'updatedByUid',
+        'updated',
+        'skin',
+        'announce',
+        'controls',
+        'prayerOff',
+        'profile',
+        'daily',
+        'pages',
+        'books',
+        'duas',
+        'duaCats',
+        'tiles',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'updatedByUid',
+        'updated',
+        'skin',
+        'announce',
+        'controls',
+        'prayerOff',
+        'profile',
+        'daily',
+        'pages',
+        'books',
+        'duas',
+        'duaCats',
+        'tiles',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.id is string
+      && isValidId(data.id)
+      && data.id == 'global'
+      && data.id == configId
+      && data.updatedByUid is string
+      && isValidId(data.updatedByUid)
+      && data.updatedByUid == request.auth.uid
+      && data.updated is string
+      && data.updated.size() <= 64
+      && data.skin is string
+      && data.skin.size() <= 24
+      && (data.skin == '' || data.skin == 'emerald' || data.skin == 'sapphire' || data.skin == 'midnight' || data.skin == 'amethyst')
+      && data.announce is map
+      && data.announce.keys().hasAll(['on', 'ur', 'en', 'link'])
+      && data.announce.keys().hasOnly(['on', 'ur', 'en', 'link'])
+      && data.announce.on is bool
+      && data.announce.ur is string
+      && data.announce.ur.size() <= 300
+      && data.announce.en is string
+      && data.announce.en.size() <= 300
+      && data.announce.link is string
+      && data.announce.link.size() <= 2048
+      && data.controls is map
+      && data.controls.keys().hasOnly([
+        'maintenanceMode',
+        'maintenanceUr',
+        'maintenanceEn',
+        'forceDefaultSkin',
+        'defaultLang',
+        'hijriOffset',
+        'hidePrayer',
+        'hideQuran',
+        'hideHadith',
+        'hideIbadaat',
+        'hideDuas',
+        'hideQibla',
+        'hideKids',
+        'hideTools',
+        'hideRamadanBanner'
+      ])
+      && (!('maintenanceMode' in data.controls) || data.controls.maintenanceMode is bool)
+      && (!('maintenanceUr' in data.controls) || (data.controls.maintenanceUr is string && data.controls.maintenanceUr.size() <= 500))
+      && (!('maintenanceEn' in data.controls) || (data.controls.maintenanceEn is string && data.controls.maintenanceEn.size() <= 500))
+      && (!('forceDefaultSkin' in data.controls) || data.controls.forceDefaultSkin is bool)
+      && (!('defaultLang' in data.controls) || (data.controls.defaultLang is string && data.controls.defaultLang.size() <= 4 && (data.controls.defaultLang == '' || data.controls.defaultLang == 'ur' || data.controls.defaultLang == 'en')))
+      && (!('hijriOffset' in data.controls) || (data.controls.hijriOffset is int && data.controls.hijriOffset >= -3 && data.controls.hijriOffset <= 3))
+      && (!('hidePrayer' in data.controls) || data.controls.hidePrayer is bool)
+      && (!('hideQuran' in data.controls) || data.controls.hideQuran is bool)
+      && (!('hideHadith' in data.controls) || data.controls.hideHadith is bool)
+      && (!('hideIbadaat' in data.controls) || data.controls.hideIbadaat is bool)
+      && (!('hideDuas' in data.controls) || data.controls.hideDuas is bool)
+      && (!('hideQibla' in data.controls) || data.controls.hideQibla is bool)
+      && (!('hideKids' in data.controls) || data.controls.hideKids is bool)
+      && (!('hideTools' in data.controls) || data.controls.hideTools is bool)
+      && (!('hideRamadanBanner' in data.controls) || data.controls.hideRamadanBanner is bool)
+      && data.prayerOff is map
+      && data.prayerOff.keys().hasOnly(['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'])
+      && (!('Fajr' in data.prayerOff) || isValidPrayerOffsetValue(data.prayerOff.Fajr))
+      && (!('Sunrise' in data.prayerOff) || isValidPrayerOffsetValue(data.prayerOff.Sunrise))
+      && (!('Dhuhr' in data.prayerOff) || isValidPrayerOffsetValue(data.prayerOff.Dhuhr))
+      && (!('Asr' in data.prayerOff) || isValidPrayerOffsetValue(data.prayerOff.Asr))
+      && (!('Maghrib' in data.prayerOff) || isValidPrayerOffsetValue(data.prayerOff.Maghrib))
+      && (!('Isha' in data.prayerOff) || isValidPrayerOffsetValue(data.prayerOff.Isha))
+      && data.profile is map
+      && data.profile.keys().hasOnly(['name', 'role', 'yt', 'linktree', 'about_ur', 'about_en'])
+      && (!('name' in data.profile) || (data.profile.name is string && data.profile.name.size() <= 80))
+      && (!('role' in data.profile) || (data.profile.role is string && data.profile.role.size() <= 120))
+      && (!('yt' in data.profile) || (data.profile.yt is string && data.profile.yt.size() <= 500))
+      && (!('linktree' in data.profile) || (data.profile.linktree is string && data.profile.linktree.size() <= 500))
+      && (!('about_ur' in data.profile) || (data.profile.about_ur is string && data.profile.about_ur.size() <= 2000))
+      && (!('about_en' in data.profile) || (data.profile.about_en is string && data.profile.about_en.size() <= 2000))
+      && data.daily is list
+      && data.daily.size() <= 60
+      && (data.daily.size() == 0 || data.daily[0] is map)
+      && data.pages is list
+      && data.pages.size() <= 20
+      && (data.pages.size() == 0 || data.pages[0] is map)
+      && data.books is list
+      && data.books.size() <= 20
+      && (data.books.size() == 0 || data.books[0] is map)
+      && data.duas is list
+      && data.duas.size() <= 120
+      && (data.duas.size() == 0 || data.duas[0] is map)
+      && data.duaCats is list
+      && data.duaCats.size() <= 24
+      && (data.duaCats.size() == 0 || data.duaCats[0] is map)
+      && data.tiles is list
+      && data.tiles.size() <= 24
+      && (data.tiles.size() == 0 || data.tiles[0] is map)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminAuditLog(data, configId, logId) {
+      return data.keys().hasAll([
+        'id',
+        'configId',
+        'actorUid',
+        'actorEmail',
+        'action',
+        'changedSections',
+        'summary',
+        'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'configId',
+        'actorUid',
+        'actorEmail',
+        'action',
+        'changedSections',
+        'summary',
+        'createdAt'
+      ])
+      && data.id is string
+      && isValidId(data.id)
+      && data.id == logId
+      && data.configId is string
+      && data.configId == 'global'
+      && data.configId == configId
+      && data.actorUid is string
+      && isValidId(data.actorUid)
+      && data.actorUid == request.auth.uid
+      && data.actorEmail is string
+      && data.actorEmail.size() >= 3
+      && data.actorEmail.size() <= 160
+      && data.action is string
+      && data.action.size() >= 4
+      && data.action.size() <= 32
+      && (data.action == 'publish_config' || data.action == 'update_security_gate' || data.action == 'import_json' || data.action == 'reset_config')
+      && data.changedSections is list
+      && data.changedSections.size() <= 16
+      && (data.changedSections.size() == 0 || (data.changedSections[0] is string && data.changedSections[0].size() <= 32))
+      && data.summary is string
+      && data.summary.size() >= 1
+      && data.summary.size() <= 500
+      && data.createdAt is timestamp;
+    }
+
+    function isValidAdminSecurityGate(data, gateId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerUid',
+        'enabled',
+        'salt',
+        'passwordHash',
+        'hint',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'ownerUid',
+        'enabled',
+        'salt',
+        'passwordHash',
+        'hint',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.id is string
+      && isValidId(data.id)
+      && data.id == 'adminGate'
+      && data.id == gateId
+      && data.ownerUid is string
+      && isValidId(data.ownerUid)
+      && data.ownerUid == request.auth.uid
+      && data.enabled is bool
+      && data.salt is string
+      && data.salt.size() >= 16
+      && data.salt.size() <= 64
+      && data.salt.matches('^[a-fA-F0-9]+$')
+      && data.passwordHash is string
+      && data.passwordHash.size() == 64
+      && data.passwordHash.matches('^[a-fA-F0-9]{64}$')
+      && data.hint is string
+      && data.hint.size() <= 120
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'preferredLang',
+          'appMode',
+          'favourites',
+          'favoriteDuaIds',
+          'learnedDuaIds',
+          'qaidaCompletedLessons',
+          'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(userId) && isOwner(userId);
+
+      match /bookmarks/{bookmarkId} {
+        allow get: if isValidId(userId) && isValidId(bookmarkId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(bookmarkId)
+          && isOwner(userId)
+          && isValidBookmark(incoming(), userId, bookmarkId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(bookmarkId)
+          && isOwner(userId)
+          && isValidBookmark(incoming(), userId, bookmarkId)
+          && incoming().id == existing().id
+          && incoming().uid == existing().uid
+          && incoming().type == existing().type
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title',
+            'arabic',
+            'translation',
+            'reference',
+            'surahNumber',
+            'ayahNumber',
+            'bookId',
+            'hadithNumber',
+            'updatedAt'
+          ]);
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(bookmarkId)
+          && isOwner(userId);
+      }
+    }
+
+    match /appConfig/{configId} {
+      allow get: if isValidId(configId) && configId == 'global';
+      allow list: if false;
+      allow create: if isOwnerAdmin()
+        && isValidId(configId)
+        && configId == 'global'
+        && isValidAppConfig(incoming(), configId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin()
+        && isValidId(configId)
+        && configId == 'global'
+        && isValidAppConfig(incoming(), configId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'updatedByUid',
+          'updated',
+          'skin',
+          'announce',
+          'controls',
+          'prayerOff',
+          'profile',
+          'daily',
+          'pages',
+          'books',
+          'duas',
+          'duaCats',
+          'tiles',
+          'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(configId) && configId == 'global';
+
+      match /auditLogs/{logId} {
+        allow get: if isOwnerAdmin() && isValidId(configId) && isValidId(logId) && configId == 'global';
+        allow list: if isOwnerAdmin() && configId == 'global' && resource.data.configId == 'global';
+        allow create: if isOwnerAdmin()
+          && isValidId(configId)
+          && isValidId(logId)
+          && configId == 'global'
+          && isValidAdminAuditLog(incoming(), configId, logId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/appConfig/$(configId));
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+
+    match /adminSecurity/{gateId} {
+      allow get: if isOwnerAdmin() && isValidId(gateId) && gateId == 'adminGate';
+      allow list: if false;
+      allow create: if isOwnerAdmin()
+        && isValidId(gateId)
+        && gateId == 'adminGate'
+        && isValidAdminSecurityGate(incoming(), gateId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin()
+        && isValidId(gateId)
+        && gateId == 'adminGate'
+        && isValidAdminSecurityGate(incoming(), gateId)
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'enabled',
+          'salt',
+          'passwordHash',
+          'hint',
+          'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(gateId) && gateId == 'adminGate';
+    }
+  }
+}
